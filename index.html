@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvidenceCourt — GenLayer Internet Court Demo</title>
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#06121f;color:#e8f6ff}
+header{padding:48px 6vw;background:linear-gradient(120deg,#06283d,#073b4d)}
+h1{font-size:clamp(38px,6vw,72px);margin:0;color:#2ee6c8}
+.sub{font-size:20px;max-width:850px;line-height:1.5}
+main{padding:32px 6vw;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#0b2236;border:1px solid #17506b;border-radius:18px;padding:24px}
+label{display:block;margin:14px 0 6px;color:#9fd8e8}
+textarea{width:100%;box-sizing:border-box;min-height:76px;border-radius:10px;border:1px solid #256b86;background:#071a2a;color:#fff;padding:12px}
+button{margin-top:18px;background:#2ee6c8;color:#04202b;border:0;border-radius:999px;padding:14px 24px;font-weight:800;cursor:pointer}
+pre{white-space:pre-wrap;background:#04101c;border-radius:12px;padding:16px;min-height:180px}
+.badge{display:inline-block;border:1px solid #2ee6c8;color:#2ee6c8;border-radius:999px;padding:6px 12px;margin-right:8px}
+.note{color:#ffd479}.flow{font-size:18px;line-height:1.9}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+<span class="badge">GenLayer</span><span class="badge">Internet Court</span>
+<h1>EvidenceCourt</h1>
+<p class="sub">Plain-language promises. Two-sided evidence. AI validators
+reach consensus on a verdict a partner escrow can enforce.</p>
+</header>
+<main>
+<section class="card"><h2>1 · File a case</h2>
+<label>Promise</label><textarea id="promise">Deliver a 10-page market report within 3 days.</textarea>
+<label>Claimant evidence</label><textarea id="claimant">Seller never delivered. No file, no link, no message after payment.</textarea>
+<label>Respondent evidence</label><textarea id="respondent">No delivery proof provided.</textarea>
+<button onclick="runDemo()">Run demo adjudication</button>
+<p class="note">Local preview only: this page mirrors the contract flow
+with a transparent keyword heuristic. The authoritative verdict comes
+from the GenLayer Intelligent Contract validators, not this browser.</p>
+</section>
+<section class="card"><h2>2 · Verdict</h2><pre id="out">Waiting for a case…</pre>
+<div class="flow">create_case → adjudicate → validator agreement →
+stored verdict → partner escrow consumes split_buyer_pct</div>
+</section>
+<section class="card"><h2>Contract</h2>
+<p><code>contracts/evidence_court.py</code></p>
+<p>Methods: <code>create_case</code>, <code>adjudicate</code>,
+<code>get_case</code>, <code>case_count</code>.</p>
+<p>Verdicts: release · refund · split · insufficient_evidence.</p></section>
+<section class="card"><h2>Evidence boundary</h2>
+<p>Prior Studio Next hello-world deploy (not this project):
+contract 0x43751bcdf033FB7784A8fEbeA4d934899DaC7B80.</p>
+<p>EvidenceCourt still needs its own testnet deploy transaction before
+any on-chain claim is made for it.</p></section>
+</main>
+<script>
+function runDemo(){
+ const c=document.getElementById('claimant').value.toLowerCase();
+ const r=document.getElementById('respondent').value.toLowerCase();
+ let v;
+ if(c.includes('never delivered')&&!r.includes('download link'))
+  v={verdict:'refund',split_buyer_pct:100,reasoning:'No delivery evidence was provided.'};
+ else if(r.includes('download link'))
+  v={verdict:'release',split_buyer_pct:0,reasoning:'Delivery evidence matches the promise.'};
+ else v={verdict:'insufficient_evidence',split_buyer_pct:50,reasoning:'Evidence is inconclusive.'};
+ document.getElementById('out').textContent=
+  'LOCAL PREVIEW\n'+JSON.stringify(v,null,2)+
+  '\n\nContract call:\nadjudicate(case_id)';
+}
+</script></body></html>
