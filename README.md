@@ -26,9 +26,11 @@ the `split_buyer_pct` before anything is stored.
   mirrors the flow for presentation only; it is **not** the court.
 - Local tests stub the SDK and mock the LLM. They verify logic, not
   live consensus.
-- EvidenceCourt has **not yet been deployed**; no on-chain claim is
-  made for it until its own Studio Next/Bradbury deploy transaction
-  and an adjudication transaction exist.
+- EvidenceCourt is deployed on GenLayer Studio Next (chain 61997):
+  contract `0xA36E1E022fcA429968Ec0B2e7Eb74addE3A30A75`,
+  deploy tx `0xe42a66ca8c32c1894a97c3875f5924031f3c2ceb04c5abd4c716162f5d6ae2e4`,
+  create_case tx `0x2604125c9c4155a1942d503c2224bf498722fddb1dfb2b367086e7a6bbcf0cd6`.
+  Explorer: https://explorer-studio-dev.genlayer.com/address/0xA36E1E022fcA429968Ec0B2e7Eb74addE3A30A75
 - Prior evidence, separate from this project: a hello-world contract
   was deployed on Studio Next, contract
   `0x43751bcdf033FB7784A8fEbeA4d934899DaC7B80`, tx
@@ -71,8 +73,8 @@ Optional, when available: `genvm-lint check contracts/evidence_court.py`.
 2. Demo page loads; **Run demo adjudication** shows a local-preview
    `refund` verdict with `split_buyer_pct: 100` for the default case.
 3. Video duration is 40 seconds (≤45s mission limit).
-4. After a future testnet deploy: `create_case` then `adjudicate`
-   stores a verdict readable via `get_case`.
+4. On Studio Next, case 1 was created; `adjudicate(1)` stores a verdict
+   readable via `get_case(1)`.
 
 ## Video
 
@@ -83,9 +85,8 @@ case → validator judgment → agreement → verdict flow. Regenerate with
 ## Submission texts
 
 Ready-to-paste drafts for Projects, Intelligent Contracts, Milestones
-and Internet Court are in `submissions/`. They contain placeholders
-for the public repo URL, website URL, deploy tx and Discord
-`builder-wg` role, which must exist before submitting.
+and Internet Court are in `submissions/`. Public repo: https://github.com/Prawira97/evidence-court-genlayer
+Demo website: https://prawira97.github.io/evidence-court-genlayer/
 
 ## References
 
